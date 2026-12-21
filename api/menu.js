@@ -1,9 +1,20 @@
-const { put, list } = require('@vercel/blob');
+const { put } = require('@vercel/blob');
 const { isAuthenticated, readJsonBody } = require('../lib/auth');
 const seed = require('../data/menu-seed.json');
 
 const MENU_PATHNAME = 'data/menu.json';
 const VALID_CATEGORIES = ['artesanais', 'tradicionais', 'combos', 'bebidas', 'adicionais'];
+
+// Usamos a URL direta e determinística do blob (host fixo da store + pathname fixo),
+// em vez de list(), que é um índice com consistência eventual e pode não refletir
+// uma escrita que acabou de acontecer (causava leitura "voltando" para o seed).
+function menuUrl() {
+  const host = process.env.BLOB_STORE_HOST;
+  if (!host) {
+    throw new Error('BLOB_STORE_HOST não configurado');
+  }
+  return `https://${host}/${MENU_PATHNAME}`;
+}
 
 async function writeMenu(items) {
   await put(MENU_PATHNAME, JSON.stringify(items, null, 2), {
@@ -16,18 +27,10 @@ async function writeMenu(items) {
 }
 
 async function readMenu() {
-  const { blobs } = await list({ prefix: 'data/' });
-  const found = blobs.find((blob) => blob.pathname === MENU_PATHNAME);
-
-  if (!found) {
-    return writeMenu(seed);
-  }
-
-  const response = await fetch(found.url, { cache: 'no-store' });
+  const response = await fetch(menuUrl(), { cache: 'no-store' });
   if (!response.ok) {
     return writeMenu(seed);
   }
-
   return response.json();
 }
 
