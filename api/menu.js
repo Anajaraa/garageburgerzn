@@ -22,12 +22,14 @@ async function writeMenu(items) {
     contentType: 'application/json',
     addRandomSuffix: false,
     allowOverwrite: true,
+    cacheControlMaxAge: 0,
   });
   return items;
 }
 
 async function readMenu() {
-  const response = await fetch(menuUrl(), { cache: 'no-store' });
+  // Cache-busting: evita servir uma resposta de CDN em cache logo após uma escrita.
+  const response = await fetch(`${menuUrl()}?t=${Date.now()}`, { cache: 'no-store' });
   if (!response.ok) {
     return writeMenu(seed);
   }
