@@ -1,482 +1,22 @@
-// Menu data
-const menuItems = [
-    {
-        id: 1,
-        name: "THE KIDS",
-        description: "Pão de brioche selado na manteiga, molho especial, hambúrguer artesanal de 90g e cheddar",
-        price: 18.99,
-        image: "./MENU/tradicional_thekids.jpg",
-        category: "artesanais"
-    },
-    {
-        id: 2,
-        name: "CHEESE SALAD",
-        description: "Pão de brioche selado na manteiga, molho especial, hambúrguer artesanal de 90g, queijo prato, tomate, alface e cebola roxa",
-        price: 22.99,
-        image: "./MENU/artesanal_ cheesesalada.jpg",
-        category: "artesanais"
-    },
-    {
-        id: 3,
-        name: "CHEESE BACON",
-        description: "Pão de brioche selado na manteiga, molho especial, hambúrguer artesanal de 90g, chedar, bacon e cebola roxa",
-        price: 26.99,
-        image: "./MENU/artesanal_cheesebacon.jpg",
-        category: "artesanais"
-    },
-    {
-        id: 4,
-        name: "THE EGG",
-        description: "Pão de brioche selado na manteiga, molho especial, hambúrguer artesanal de 90g, quejo prato, ovo, tomate, alface e cebola roxa",
-        price: 24.99,
-        image: "./MENU/artesanal_cheeseegg.jpg",
-        category: "artesanais"
-    },
+// Menu data (carregado dinamicamente da API /api/menu)
+let menuItems = [];
 
-    {
-        id:5,
-        name:"CHEESE CHICKEN",
-        description:"Pão de brioche selado na manteiga, molho especial, filé de frango, queijo prato, alface, tomate e cebola roxa",
-        price:20.99,
-        image:"./MENU/artesanal_cheesechiken.jpg",
-        category: "artesanais"
-    },
-    // {
-    //     id:,
-    //     name:"",
-    //     description:"",
-    //     price: ,
-    //     image:"",
-    //     category: ""
-    // },
-
-    {
-        id:6,
-        name:"PEPPERONI",
-        description:"Pão de brioche selado na manteiga, molho especial, hambúrguer artesanal de 90g, fatias de calabresa, catupiry e cebola roxa",
-        price:24.99,
-        image:"./MENU/artesanal_pepperoni.jpg",
-        category: "artesanais"
-    },
-
-    {
-      id: 7,
-      name:"DOUBLE BURGER",
-      description:"Pão de brioche selado na manteiga, molho especial, 2 hamburgueres artesanais de 90g, cheddar e cebola roxa",
-      price: 28.99,
-      image:"./MENU/artesanal_doubleburguer.jpg",
-      category: "artesanais"
-    },
-
-    {
-        id:8,
-        name:"THE FABULOUS",
-        description:"Pão de brioche selado na manteiga, molho especial, hambúrguer artesanal de 120g, bacon, catupiry, molho sweet chilli e cebola caramelizada",
-        price:30.99,
-        image:"./MENU/artesanal_fabulous.jpg",
-        category: "artesanais"
-    },
-
-     {
-        id:9,
-        name:"PORÇÃO DE BATATA FRITA",
-        description:"Porção de batata frita - 300g, com cheddar e bacon.",
-        price:23.99,
-        image:"./MENU/porcaobatatafrita.jpg",
-        category: "artesanais"
-    },
-
-     {
-         id:10,
-         name:"X-BURGER",
-         description:"Pão tradicional, maionese, hambúrguer de 56g, queijo, presunto e batata palha.",
-         price:13.00 ,
-         image:"./MENU/tradicional_xburguer.jpg",
-         category: "tradicionais"
-     },
-
-     {
-         id:11,
-         name:"X-SALADA",
-         description:"Pão tradicional, maionese, hambúrguer de 56g, queijo, tomate, alface, milho e batata palha.",
-         price:15.00 ,
-         image:"./MENU/tradicional_xsalada.jpg",
-         category: "tradicionais"
-     },
-
-     {
-         id:12,
-         name:"X-EGG",
-         description:"Pão tradicional, maionese, hambúrguer de 56g, ovo, tomate, quejo, alface e batata palha.",
-         price:17.00 ,
-         image:"./MENU/tradicional_xegg.jpg",
-         category: "tradicionais"
-     },
-
-      {
-         id:13,
-         name:"X-FRANGO",
-         description:"Pão tradicional, maionese, hambúrguer de 56g, frango,  quejo, alface, tomate e batata palha.",
-         price:19.00 ,
-         image:"./MENU/tradicional_xfrango.jpg",
-         category: "tradicionais"
-     },
-
-      {
-         id:14,
-         name:"X-CALABRESA",
-         description:"Pão tradicional, maionese, hambúrguer de 56g, calabresa,  cebola roxa e batata palha.",
-         price:18.00 ,
-         image:"./MENU/tradicional_xcalabresa.jpg",
-         category: "tradicionais"
-     },
-
-     {
-         id:15,
-         name:"X-BACON",
-         description:"Pão tradicional, maionese, hambúrguer de 56g, bacon, queijo, cebola roxa e batata palha.",
-         price:20.00 ,
-         image:"./MENU/tradicional_xbacon.jpg",
-         category: "tradicionais"
-     },
-
-     {
-         id:16,
-         name:"CALAFRANGO",
-         description:"Filé de frango, calabresa, queijo, milho, alface, cebola roxa e batata palha.",
-         price:21.00 ,
-         image:"./MENU/tradicional_xcalafrango.jpg",
-         category: "tradicionais"
-     },
-
-       {
-         id:44,
-         name:"X-TUDO",
-         description:"Hambúrguer tradicional, maionese, alface,  tomate, milho, queijo prato, presunto, ovo, filé de frango, bacon, fatias de calabresa, batata palha.",
-         price:31.00 ,
-         image:"./MENU/XTUDO.png",
-         category: "tradicionais"
-     },
-
-
-
-      {
-         id:17,
-         name:"COMBO 1",
-         description:"3 X-Burguer tradicional + batata frita 150g.",
-         price:41.90 ,
-         image:"./MENU/combo_1.jpg",
-         category: "combos"
-     },
-
-
-     {
-         id:18,
-         name:"COMBO 2",
-         description:"4 X-Burguer tradicional + batata frita 150g.",
-         price:54.90 ,
-         image:"./MENU/combo_2.jpg",
-         category: "combos"
-     },
-
-
-     {
-         id:19,
-         name:"COMBO 3",
-         description:"3 X-Salada tradicional + batata frita 150g.",
-         price:49.90 ,
-         image:"./MENU/combo_3.jpg",
-         category: "combos"
-     },
-
-      {
-         id:20,
-         name:"COMBO 4",
-         description:"4 X-Salada tradicional + batata frita 150g.",
-         price:59.90 ,
-         image:"./MENU/combo_4.jpg",
-         category: "combos"
-     },
-
-        {
-         id:21,
-         name:"COMBO 5",
-         description:"3 X-Calabresa tradicional + batata frita 150g.",
-         price:56.90 ,
-         image:"./MENU/combo_5.jpg",
-         category: "combos"
-     },
-
-     {
-         id:22,
-         name:"COMBO 6",
-         description:"4 X-Calabresa tradicional + batata frita 150g.",
-         price:72.90 ,
-         image:"./MENU/combo_6.jpg",
-         category: "combos"
-     },
-
-     {
-         id:23,
-         name:"COMBO 7",
-         description:"2 X-Salada tradicional + batata frita 150g +1 Guarana Antarctica 1L.",
-         price:44.90 ,
-         image:"./MENU/combo_7.jpg",
-         category: "combos"
-     },
-
-     {
-         id:24,
-         name:"COMBO 8",
-         description:"3 X-Bacon tradicional + batata frita 150g.",
-         price:59.90 ,
-         image:"./MENU/combo_8.jpg",
-         category: "combos"
-     },
-
-
-        {
-         id:25,
-         name:"COMBO 9",
-         description:"4 X-Bacon tradicional + batata frita 150g.",
-         price:79.90 ,
-         image:"./MENU/combo_9.jpg",
-         category: "combos"
-     },
-
-        {
-         id:26,
-         name:"COMBO 10",
-         description:"3 X-Egg tradicional + batata frita 150g.",
-         price:51.90 ,
-         image:"./MENU/combo_10.jpg",
-         category: "combos"
-     },
-
-      {
-         id:27,
-         name:"COMBO 11",
-         description:"4 X-Egg tradicional + batata frita 150g.",
-         price:69.90 ,
-         image:"./MENU/combo_11.jpg",
-         category: "combos"
-     },
-
-     {
-         id:58,
-         name:"COMBO CALAFRANGO",
-         description:"2 Calafrango tradicional + batata frita 150g.",
-         price:29.90 ,
-         image:"./MENU/tradicional_xcalafrango.jpg",
-         category: "combos"
-     },
-
-
-         {
-         id:31,
-         name:"SUPER COMBO",
-         description:"8 X-Salada + Fritas c/ cheddar e bacon + Refrigerante 2L.",
-         price:135.99 ,
-         image:"./MENU/combo_12.jpg",
-         category: "combos"
-     },
-
-      {
-         id:32,
-         name:"SKOL ",
-         description:"Lata 350ml.",
-         price:7.00 ,
-         image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0mQtYDeY9OD3Rmg8BrWXvH2Xz4W_gmDJDDg&s",
-         category: "bebidas"
-     },
-
-      {
-         id:33,
-         name:"IMPÉRIO ",
-         description:"Lata 350ml.",
-         price:7.00 ,
-         image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_8tkk3DWv5HxsbC6G4HnayqO_-w3oQrhYIw&s",
-         category: "bebidas"
-     },
-
-
-    {
-         id:34,
-         name:"GUARANÁ ANTARCTICA ",
-         description:"1L.",
-         price:12.00 ,
-         image:"https://deskontao.agilecdn.com.br/3323_1.jpg?v=17-1681752696",
-         category: "bebidas"
-     },
-      {
-         id:35,
-         name:"COCA-COLA ",
-         description:"Lata 350ml.",
-         price:7.00 ,
-         image:"https://prezunic.vtexassets.com/arquivos/ids/210693/66db573a62edc14e790f8550.jpg?v=638612475473130000",
-         category: "bebidas"
-     },
-
-
-     {
-         id:36,
-         name:"GUARANA ",
-         description:"Lata 350ml.",
-         price:7.00 ,
-         image:"https://centralmaxsupermercados.com.br/imagens_site/7891991000826.jpg",
-         category: "bebidas"
-     },
-
-         {
-         id:37,
-         name:"SUCO DEL VALLE ",
-         description:"Lata 290ml.",
-         price:8.00 ,
-         image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRv4z06GSZRZVsvjFi-AcmHqCQooQWKNe7yqA&s",
-         category: "bebidas"
-     },
-
-    //   {
-    //      id:38,
-    //      name:"GUARAVITON ",
-    //      description:"Garrafa 500ml.",
-    //      price:5.00 ,
-    //      image:"https://destro.fbitsstatic.net/img/p/bebida-guaraviton-sabor-acai-500ml-86699/273696.jpg?w=500&h=500&v=202501231555&qs=ignore",
-    //      category: "bebidas"
-    //  },
-
-
-
-
-      {
-         id:41,
-         name:"COCA-COLA RETORNÁVEL",
-         description:"2L.",
-         price:13.00 ,
-         image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFmUY24IbiUHxAsuPhtcQzS86fiTLG4PahNQ&s",
-         category: "bebidas"
-     },
-
-      {
-         id:42,
-         name:"TUBAINA",
-         description:"2L.",
-         price:12.00 ,
-         image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7R2YIbuJYDNS_A9pmWhAJPtQq0fFYStJEzw&s",
-         category: "bebidas"
-     },
-
-
-      {
-         id:44,
-         name:"Hamburguer Artesanal",
-         description:"",
-         price:7.00 ,
-         image:"./MENU/add.png",
-         category: "adicionais"
-     },
-
-         {
-         id:45,
-         name:"Hamburguer Tradicional",
-         description:"",
-         price:4.00 ,
-         image:"./MENU/add.png",
-         category: "adicionais"
-     },
-
-         {
-         id:46,
-         name:"Queijo",
-         description:"",
-         price:3.00 ,
-         image:"./MENU/add.png",
-         category: "adicionais"
-     },
-
-
-         {
-         id:47,
-         name:"Bacon",
-         description:"",
-         price:6.00 ,
-         image:"./MENU/add.png",
-         category: "adicionais"
-     },
-
-        {
-         id:48,
-         name:"Batata Frita",
-         description:"",
-         price:8.00 ,
-         image:"./MENU/add.png",
-         category: "adicionais"
-     },
-
-        {
-         id:49,
-         name:"Pasta de Alho Pequeno",
-         description:"",
-         price:6.00 ,
-         image:"./MENU/add.png",
-         category: "adicionais"
-     },
-
-        {
-         id:50,
-         name:"Catupiry",
-         description:"",
-         price:6.00 ,
-         image:"./MENU/add.png",
-         category: "adicionais"
-     },
-
-        {
-         id:51,
-         name:"Cheddar",
-         description:"",
-         price:5.00 ,
-         image:"./MENU/add.png",
-         category: "adicionais"
-     },
-
-        {
-         id:52,
-         name:"Calabresa",
-         description:"",
-         price:5.00 ,
-         image:"./MENU/add.png",
-         category: "adicionais"
-     },
-
-        {
-         id:53,
-         name:"Onion Rings",
-         description:"",
-         price:4.00 ,
-         image:"./MENU/add.png",
-         category: "adicionais"
-     },
-  {
-      id: 54,
-      name:"DOUBLE BURGER BACON",
-      description:"Pão de brioche selado na manteiga, molho especial, 2 hamburgueres artesanais de 90g, cheddar,cebola crispy e bacon",
-      price: 34.99,
-      image:"./MENU/dbbacon.png",
-      category: "artesanais"
-    },
-
-
-      {
-      id: 57,
-      name:"Molho de Bacon",
-      description:"",
-      price: 4.0,
-      image:"./MENU/add.png",
-      category: "artesanais"
-    },
-
-];
+async function loadMenuItems() {
+    try {
+        const res = await fetch('/api/menu', { cache: 'no-store' });
+        if (!res.ok) throw new Error('Falha ao buscar /api/menu');
+        menuItems = await res.json();
+    } catch (err) {
+        console.error('Não foi possível carregar o cardápio da API, usando dados locais.', err);
+        try {
+            const fallbackRes = await fetch('/data/menu-seed.json', { cache: 'no-store' });
+            menuItems = await fallbackRes.json();
+        } catch (fallbackErr) {
+            console.error('Falha também ao carregar o cardápio local.', fallbackErr);
+            menuItems = [];
+        }
+    }
+}
 
 // Cart array to store selected items
 let cart = [];
@@ -484,8 +24,8 @@ let cart = [];
 // Contador de pedidos do dia (armazenado no localStorage)
 let orderCounter = 0;
 
-// Current active category
-let activeCategory = 'all';
+// Current active category (pode ser forçada por uma página específica, ex: adicionais.html)
+let activeCategory = window.forcedCategory || 'all';
 
 // DOM Elements
 const menuItemsContainer = document.getElementById('menu-items');
@@ -502,7 +42,7 @@ const changeAmount = document.getElementById('change-amount');
 const categoryTabs = document.querySelectorAll('.category-tab');
 
 // Initialize the menu
-function initializeMenu() {
+async function initializeMenu() {
     // Adiciona event listeners para as abas de categoria
     if (categoryTabs) {
         categoryTabs.forEach(tab => {
@@ -518,6 +58,11 @@ function initializeMenu() {
             });
         });
     }
+
+    menuItemsContainer.innerHTML = '<p style="color: white; text-align: center;">Carregando cardápio...</p>';
+
+    // Busca os itens do cardápio
+    await loadMenuItems();
 
     // Exibe os itens do menu
     displayMenuItems();
@@ -535,6 +80,11 @@ function displayMenuItems() {
     const filteredItems = activeCategory === 'all'
         ? menuItems
         : menuItems.filter(item => item.category === activeCategory);
+
+    if (filteredItems.length === 0) {
+        menuItemsContainer.innerHTML = '<p style="color: white; text-align: center;">Nenhum item encontrado.</p>';
+        return;
+    }
 
     // Exibe os itens filtrados
     filteredItems.forEach(item => {
@@ -891,10 +441,6 @@ function updateCartModal() {
 
         total += additional.price;
     });
-
-    // ... existing code ...
-    // Removido o bloco de checkboxes de adicionais do carrinho
-    // ... existing code ...
 
     // Adiciona o campo de observação
     const observationSection = document.createElement('div');

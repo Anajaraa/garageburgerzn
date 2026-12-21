@@ -31,16 +31,10 @@
     <footer>
         <p>© 2025 Garage's Burguer - Desenvolvido por <a href="https://anajaraa.github.io/portfolioo/">Anajara Lucas</a></p>
     </footer>
-    <script src="cart.js"></script>
     <script>
-    // Exibe apenas os itens da categoria "adicionais"
-    document.addEventListener('DOMContentLoaded', function() {
-        // Força a categoria ativa para "adicionais"
-        window.activeCategory = 'adicionais';
-        if (typeof displayMenuItems === 'function') {
-            displayMenuItems();
-        }
-    });
+        // Força a categoria ativa para "adicionais" antes do cart.js carregar o cardápio
+        window.forcedCategory = 'adicionais';
     </script>
+    <script src="cart.js"></script>
 </body>
 </html>
